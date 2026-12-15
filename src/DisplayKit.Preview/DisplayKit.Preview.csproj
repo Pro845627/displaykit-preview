@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Scenario API, preview world and scene recorder.
+
+    Unlike the original preview project, this library references the real
+    Northwood.SCPSL.dll. It runs DisplayKit's server-side code outside Unity
+    with a fake Mirror connection, then records the resulting canvas tree.
+  -->
+  <PropertyGroup>
+    <!--
+      Matches the target framework of typical SCP:SL plugin UI classes. The net8.0 runner
+      host loads this assembly; .NET 8 can reference and run the .NET Framework 4.8 build.
+    -->
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>DisplayKit.Preview</AssemblyName>
+    <RootNamespace>DisplayKit.Preview</RootNamespace>
+    <NoWarn>$(NoWarn);MSB3277;CS0067</NoWarn>
+  </PropertyGroup>
+  <Import Project="..\..\DisplayKitPreview.props" />
+</Project>

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    A scenario project is compiled against the real Northwood.SCPSL.dll and the preview
+    runtime. Put the same DisplayKit UI classes your plugin uses here (or link them with
+    <Compile Include="..\..\plugin\Ui\**\*.cs" />) and write scenarios that drive them.
+  -->
+  <PropertyGroup>
+    <!-- Match the target framework of the plugin that will use the UI classes. -->
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <NoWarn>$(NoWarn);MSB3277</NoWarn>
+    <!-- The four core references are declared explicitly below. -->
+    <DisplayKitExplicitCoreReferences>true</DisplayKitExplicitCoreReferences>
+  </PropertyGroup>
+  <Import Project="..\..\DisplayKitPreview.props" />
+  <ItemGroup>
+    <!-- Explicit references required to compile DisplayKit UI code. -->
+    <Reference Include="UnityEngine.UIElementsModule">
+      <HintPath>$(ScpslManaged)\UnityEngine.UIElementsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(ScpslManaged)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ScpslManaged)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Northwood.SCPSL">
+      <HintPath>$(NorthwoodScpslDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DisplayKit.Preview\DisplayKit.Preview.csproj" />
+  </ItemGroup>
+</Project>

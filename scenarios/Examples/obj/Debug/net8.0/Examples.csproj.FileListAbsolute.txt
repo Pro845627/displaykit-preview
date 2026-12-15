@@ -1,0 +1,15 @@
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\scenarios\Examples\bin\Debug\net8.0\Examples.deps.json
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\scenarios\Examples\bin\Debug\net8.0\Examples.dll
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\scenarios\Examples\bin\Debug\net8.0\Examples.pdb
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\scenarios\Examples\bin\Debug\net8.0\DisplayKit.Preview.dll
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\scenarios\Examples\bin\Debug\net8.0\DisplayKit.Preview.pdb
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\scenarios\Examples\obj\Debug\net8.0\Examples.csproj.AssemblyReference.cache
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\scenarios\Examples\obj\Debug\net8.0\Examples.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\scenarios\Examples\obj\Debug\net8.0\Examples.AssemblyInfoInputs.cache
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\scenarios\Examples\obj\Debug\net8.0\Examples.AssemblyInfo.cs
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\scenarios\Examples\obj\Debug\net8.0\Examples.csproj.CoreCompileInputs.cache
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\scenarios\Examples\obj\Debug\net8.0\Examples.csproj.Up2Date
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\scenarios\Examples\obj\Debug\net8.0\Examples.dll
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\scenarios\Examples\obj\Debug\net8.0\refint\Examples.dll
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\scenarios\Examples\obj\Debug\net8.0\Examples.pdb
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\scenarios\Examples\obj\Debug\net8.0\ref\Examples.dll

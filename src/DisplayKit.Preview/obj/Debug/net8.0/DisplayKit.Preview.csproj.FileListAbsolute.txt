@@ -1,0 +1,12 @@
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\src\DisplayKit.Preview\bin\Debug\net8.0\DisplayKit.Preview.deps.json
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\src\DisplayKit.Preview\bin\Debug\net8.0\DisplayKit.Preview.dll
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\src\DisplayKit.Preview\bin\Debug\net8.0\DisplayKit.Preview.pdb
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\src\DisplayKit.Preview\obj\Debug\net8.0\DisplayKit.Preview.csproj.AssemblyReference.cache
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\src\DisplayKit.Preview\obj\Debug\net8.0\DisplayKit.Preview.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\src\DisplayKit.Preview\obj\Debug\net8.0\DisplayKit.Preview.AssemblyInfoInputs.cache
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\src\DisplayKit.Preview\obj\Debug\net8.0\DisplayKit.Preview.AssemblyInfo.cs
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\src\DisplayKit.Preview\obj\Debug\net8.0\DisplayKit.Preview.csproj.CoreCompileInputs.cache
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\src\DisplayKit.Preview\obj\Debug\net8.0\DisplayKit.Preview.dll
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\src\DisplayKit.Preview\obj\Debug\net8.0\refint\DisplayKit.Preview.dll
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\src\DisplayKit.Preview\obj\Debug\net8.0\DisplayKit.Preview.pdb
+C:\Users\g2546\Desktop\NS\DisplayKitPreview\src\DisplayKit.Preview\obj\Debug\net8.0\ref\DisplayKit.Preview.dll

@@ -1,0 +1,88 @@
+<Project>
+  <!--
+    Shared references for the DisplayKit preview projects.
+
+    This version uses the real 15.0 Northwood.SCPSL.dll instead of a syntactic stub.
+    The preview runs the actual DisplayKit server-side API outside Unity with fake
+    Mirror connections, then records the resulting canvas tree.
+
+    Point ScpslManaged at the SCP:SL Dedicated Server SCPSL_Data\Managed folder.
+    If your install is elsewhere, set it before building:
+      $env:ScpslManaged = 'D:\...\SCPSL_Data\Managed'
+    or pass -p:ScpslManaged=...
+  -->
+  <PropertyGroup>
+    <DisplayKitPreviewDir>$(MSBuildThisFileDirectory)</DisplayKitPreviewDir>
+    <WorkspaceRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))\</WorkspaceRoot>
+    <NorthwoodScpslDll>$(WorkspaceRoot)Northwood.SCPSL.dll</NorthwoodScpslDll>
+    <!-- CS1668 comes from the machine's LIB environment pointing at an old MSVC path. -->
+    <NoWarn>$(NoWarn);CS1668</NoWarn>
+
+    <ScpslManaged Condition="'$(ScpslManaged)' == '' and Exists('E:\SteamLibrary\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed\Mirror.dll')">E:\SteamLibrary\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed</ScpslManaged>
+    <ScpslManaged Condition="'$(ScpslManaged)' == '' and Exists('D:\SteamLibrary\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed\Mirror.dll')">D:\SteamLibrary\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed</ScpslManaged>
+    <ScpslManaged Condition="'$(ScpslManaged)' == '' and Exists('C:\Program Files (x86)\Steam\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed\Mirror.dll')">C:\Program Files (x86)\Steam\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed</ScpslManaged>
+    <ScpslManaged Condition="'$(ScpslManaged)' == '' and Exists('C:\SteamLibrary\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed\Mirror.dll')">C:\SteamLibrary\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed</ScpslManaged>
+  </PropertyGroup>
+
+  <Target Name="ValidatePreviewReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(NorthwoodScpslDll)')" Text="Northwood.SCPSL.dll was not found at $(NorthwoodScpslDll). Put the 15.0 DLL at the workspace root." />
+    <Error Condition="'$(ScpslManaged)' == '' or !Exists('$(ScpslManaged)\Mirror.dll')" Text="SCPSL_Data\Managed was not found. Set ScpslManaged to your Dedicated Server's SCPSL_Data\Managed folder." />
+  </Target>
+
+  <ItemGroup>
+    <!--
+      A project can set DisplayKitExplicitCoreReferences=true and declare these four
+      references itself (see scenarios/Examples/Examples.csproj). This keeps the
+      declaration visible in that project file without adding duplicate references.
+    -->
+    <Reference Include="Northwood.SCPSL" Condition="'$(DisplayKitExplicitCoreReferences)' != 'true'">
+      <HintPath>$(NorthwoodScpslDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Mirror">
+      <HintPath>$(ScpslManaged)\Mirror.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="NorthwoodLib">
+      <HintPath>$(ScpslManaged)\NorthwoodLib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule" Condition="'$(DisplayKitExplicitCoreReferences)' != 'true'">
+      <HintPath>$(ScpslManaged)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIElementsModule" Condition="'$(DisplayKitExplicitCoreReferences)' != 'true'">
+      <HintPath>$(ScpslManaged)\UnityEngine.UIElementsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule" Condition="'$(DisplayKitExplicitCoreReferences)' != 'true'">
+      <HintPath>$(ScpslManaged)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextCoreTextEngineModule">
+      <HintPath>$(ScpslManaged)\UnityEngine.TextCoreTextEngineModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.HierarchyCoreModule">
+      <HintPath>$(ScpslManaged)\UnityEngine.HierarchyCoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.HierarchyModule">
+      <HintPath>$(ScpslManaged)\UnityEngine.HierarchyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!--
+    Unity 6000.4 assemblies target .NET Standard 2.1. A net48 scenario project needs the
+    netstandard 2.1 facade to compile against them; the preview runner itself loads the
+    resulting scenario assembly on .NET 8. Import this props file after setting
+    TargetFramework so this condition can see it.
+  -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <Reference Include="netstandard">
+      <HintPath>$(ScpslManaged)\netstandard.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

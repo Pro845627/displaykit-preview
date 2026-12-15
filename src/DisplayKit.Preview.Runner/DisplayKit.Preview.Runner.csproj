@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Console host for the preview runner.
+
+    The real Northwood.SCPSL.dll and its dependencies (Mirror, Unity module
+    assemblies) are resolved at runtime from the workspace root and from the
+    game's SCPSL_Data\Managed folder. ProbeDir values are embedded so the host
+    can find them without copying the whole game next to the executable.
+  -->
+  <Import Project="..\..\DisplayKitPreview.props" />
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <NoWarn>$(NoWarn);MSB3277;NU1702</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="ProbeDir" Value="$(WorkspaceRoot)" />
+    <AssemblyMetadata Include="ProbeDir" Value="$(ScpslManaged)" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DisplayKit.Preview\DisplayKit.Preview.csproj" />
+  </ItemGroup>
+</Project>
